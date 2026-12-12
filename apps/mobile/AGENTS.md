@@ -1,0 +1,1 @@
+As instruções deste projeto estão em `CLAUDE.md` (nesta pasta e na raiz do repo). Este ficheiro fica só como ponteiro para outras ferramentas; o template genérico do Expo foi retirado porque falava de EAS e builds nativas, que este projeto não usa (só PWA).

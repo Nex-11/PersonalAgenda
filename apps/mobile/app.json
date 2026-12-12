@@ -1,0 +1,33 @@
+{
+  "expo": {
+    "name": "Agenda do Motorista",
+    "slug": "agenda-motorista",
+    "scheme": "agenda",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "plugins": ["expo-router"],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "web": {
+      "output": "single",
+      "favicon": "./assets/favicon.png",
+      "name": "Agenda do Motorista",
+      "shortName": "Agenda",
+      "lang": "pt-PT",
+      "themeColor": "#f2f2f7",
+      "backgroundColor": "#f2f2f7"
+    },
+    "ios": { "supportsTablet": false },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      }
+    }
+  }
+}

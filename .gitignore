@@ -1,0 +1,19 @@
+node_modules/
+dist/
+web-build/
+.expo/
+.env
+.env.*
+!.env.example
+*.log
+coverage/
+.DS_Store
+apps/mobile/expo-env.d.ts
+backups/
+CLAUDE.local.md
+
+# Chaves SSH e outros segredos locais: nunca entram no repositório
+keys/
+*.key
+*.pem
+.claude/settings.local.json

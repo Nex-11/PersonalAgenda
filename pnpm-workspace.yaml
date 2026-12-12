@@ -1,0 +1,9 @@
+# React Native / Expo funcionam melhor com node_modules "hoisted" (sem symlinks)
+nodeLinker: hoisted
+
+packages:
+  - "apps/*"
+  - "packages/*"
+
+onlyBuiltDependencies:
+  - esbuild
