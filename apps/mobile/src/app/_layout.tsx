@@ -8,12 +8,13 @@ import { Pressable, Text } from "react-native";
 import { DevButton } from "@/components/DevButton";
 import { DialogHost } from "@/components/DialogHost";
 import { colors, font } from "@/components/theme";
-import { useSession } from "@/lib/hooks";
+import { useDevTools, useSession } from "@/lib/hooks";
 import { startSyncLoop } from "@/lib/sync";
 
 export default function RootLayout() {
   const refreshToken = useSession();
   const pathname = usePathname();
+  const devTools = useDevTools();
 
   useEffect(() => {
     if (refreshToken) startSyncLoop();
@@ -67,7 +68,7 @@ export default function RootLayout() {
         />
       </Stack>
       <DialogHost />
-      {__DEV__ && refreshToken && pathname !== "/dev" && <DevButton />}
+      {devTools && refreshToken && pathname !== "/dev" && <DevButton />}
     </>
   );
 }

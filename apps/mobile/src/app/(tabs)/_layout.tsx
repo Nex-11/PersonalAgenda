@@ -1,6 +1,7 @@
 import { Tabs } from "expo-router";
 import { Easing, useWindowDimensions } from "react-native";
 import { FloatingTabBar, tabIcon } from "@/components/FloatingTabBar";
+import { SettingsTitle } from "@/components/SettingsTitle";
 import { colors } from "@/components/theme";
 
 export default function TabsLayout() {
@@ -47,7 +48,16 @@ export default function TabsLayout() {
       />
       <Tabs.Screen
         name="definicoes"
-        options={{ title: "Configurações", tabBarIcon: tabIcon("settings-outline", "settings") }}
+        options={{
+          title: "Configurações",
+          tabBarIcon: tabIcon("settings-outline", "settings"),
+          headerTitle: () => (
+            <SettingsTitle
+              title="Configurações"
+              style={{ fontSize: 34, fontWeight: "800", letterSpacing: -0.5, color: colors.text }}
+            />
+          ),
+        }}
       />
     </Tabs>
   );

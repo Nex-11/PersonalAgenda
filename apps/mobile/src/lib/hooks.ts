@@ -10,9 +10,14 @@ import { useLiveQuery } from "dexie-react-hooks";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { session } from "./auth";
 import { db } from "./db";
+import { devMode } from "./devMode";
 import { syncStore } from "./sync";
 
 const alive = <T extends { deletedAt: string | null }>(r: T) => !r.deletedAt;
+
+export function useDevTools() {
+  return useSyncExternalStore(devMode.subscribe, devMode.get);
+}
 
 export function useSession() {
   return useSyncExternalStore(session.subscribe, () => session.refreshToken);

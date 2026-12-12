@@ -28,7 +28,7 @@ App do motorista. Corre no browser do telemóvel como PWA; **não há builds nat
 
 ## Ferramentas de teste
 
-Em desenvolvimento (`__DEV__`) há um botão flutuante "DEV" que abre `/dev` (`src/app/dev.tsx`): apagar os serviços de um dia, apagar só os dados locais, ou apagar todos os registos (soft delete, sincroniza com o servidor). Não existe na versão publicada.
+Ao carregar 7 vezes no título "Configurações" aparece (ou desaparece) um botão flutuante "DEV" que abre `/dev` (`src/app/dev.tsx`): apagar os serviços de um dia, apagar só os dados locais, ou apagar todos os registos (soft delete, sincroniza com o servidor). Funciona também na versão publicada; fica escondido até ser ativado neste telemóvel.
 
 ## Verificar
 

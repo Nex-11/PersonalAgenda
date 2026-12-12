@@ -6,14 +6,15 @@ import { colors, font, space, touch } from "@/components/theme";
 import { addDays } from "@/components/time";
 import { Body, Button, Card, confirmAction, Title } from "@/components/ui";
 import { wipeLocalData } from "@/lib/db";
-import { todayLocal, useEventsOfDay } from "@/lib/hooks";
+import { todayLocal, useDevTools, useEventsOfDay } from "@/lib/hooks";
 import { deleteAllRecords, deleteEvent } from "@/lib/repo";
 import { syncNow } from "@/lib/sync";
 
-/** Ferramentas de teste. Fora de desenvolvimento o ecrã não existe. */
+/** Ferramentas de teste. Só abre depois de ativadas (7 toques no título "Configurações"). */
 export default function Dev() {
   const [busy, setBusy] = useState(false);
-  if (!__DEV__) return <Redirect href="/" />;
+  const devTools = useDevTools();
+  if (!devTools) return <Redirect href="/" />;
 
   async function run(question: string, action: () => Promise<unknown>) {
     if (!(await confirmAction(question, { confirmLabel: "Apagar", danger: true }))) return;
