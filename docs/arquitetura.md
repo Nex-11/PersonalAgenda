@@ -71,11 +71,15 @@ Cada registo local tem `_dirty` (por enviar) e `_rejected` (motivo, se o servido
 - Mudar o PIN ou desativar o utilizador no back office revoga as sessões.
 - Se outro utilizador entrar no mesmo telemóvel, os dados locais do anterior são apagados.
 
+**Bloqueio por inatividade** — `apps/mobile/src/lib/lock.ts`.
+- Passados 5 minutos sem tocar na app (aberta, em segundo plano ou fechada) pede o PIN ou o Face ID. A hora da última atividade fica em `localStorage`, por isso fechar e reabrir não contorna.
+- Só tapa o ecrã: a sessão e a sincronização continuam.
+- O PIN é confirmado no telemóvel (resumo SHA-256 com sal, guardado depois de um login aceite), para funcionar sem rede; se não coincidir, pergunta ao servidor. Quem já tinha sessão antes desta versão precisa de rede no primeiro desbloqueio (sem rede e sem forma de desbloquear, não bloqueia).
+
 **Face ID (opcional)** — `apps/mobile/src/lib/faceid.ts`.
-- É um bloqueio do ecrã, não um login: cria-se uma passkey de plataforma (WebAuthn, `userVerification: required`) e o `id` fica em `localStorage`. Nada vai para a API.
-- Pede Face ID ao abrir a app e quando volta depois de 5 minutos em segundo plano. Funciona sem rede.
-- O iOS aceita o código do iPhone quando a cara falha. «Usar o PIN» também desbloqueia, mas precisa de rede (o PIN só é verificado no servidor); um PIN errado ou sem rede não apaga a sessão.
-- Oferecido uma vez depois do login com PIN; liga-se e desliga-se em Configurações › Conta. «Terminar sessão» desliga-o.
+- Não faz login: desbloqueia o ecrã. Passkey de plataforma (WebAuthn, `userVerification: required`), com o `id` em `localStorage`. Nada vai para a API.
+- No ecrã bloqueado é pedido logo e há uma tecla «Face ID» no teclado do PIN. O iOS aceita o código do iPhone quando a cara falha.
+- Oferecido uma vez depois de um PIN certo; liga-se e desliga-se em Configurações › Conta. «Terminar sessão» desliga-o, e sem sessão é preciso o PIN.
 - Não cifra os dados locais: protege de quem pega no telemóvel desbloqueado, não de quem tenha acesso técnico ao browser.
 - A passkey pertence ao domínio: mudar de domínio obriga a ativar de novo.
 

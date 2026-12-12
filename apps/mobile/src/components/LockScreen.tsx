@@ -1,79 +1,26 @@
-import { Ionicons } from "@expo/vector-icons";
-import { useEffect, useState } from "react";
-import { Modal, Text, View } from "react-native";
+import { useEffect } from "react";
+import { Modal } from "react-native";
 import { faceId } from "@/lib/faceid";
+import { useFaceIdEnabled } from "@/lib/hooks";
+import { lock } from "@/lib/lock";
 import { PinLogin } from "./PinLogin";
-import { colors, font, radius, space } from "./theme";
-import { Button } from "./ui";
 
-/** Tapa a app até o Face ID (ou o PIN) confirmar quem está a usar o telemóvel. */
+const askFaceId = async () => {
+  if (await faceId.unlock()) lock.unlock();
+};
+
+/** Tapa a app até o PIN ou o Face ID confirmarem quem está a usar o telemóvel. */
 export function LockScreen() {
-  const [usePin, setUsePin] = useState(false);
+  const faceIdOn = useFaceIdEnabled();
 
-  // Pede logo o Face ID; se o iOS exigir um toque primeiro, fica o botão
+  // Pede logo o Face ID; se o iOS exigir um toque primeiro, há a tecla no teclado
   useEffect(() => {
-    void faceId.unlock();
+    if (faceId.isEnabled()) void askFaceId();
   }, []);
 
   return (
     <Modal visible animationType="none">
-      {usePin ? (
-        <PinLogin
-          onSuccess={faceId.unlocked}
-          footer={
-            <Button
-              title="Voltar ao Face ID"
-              variant="ghost"
-              style={{ marginTop: space.md }}
-              onPress={() => setUsePin(false)}
-            />
-          }
-        />
-      ) : (
-        <View
-          style={{
-            flex: 1,
-            backgroundColor: colors.bg,
-            alignItems: "center",
-            justifyContent: "center",
-            padding: space.lg,
-          }}
-        >
-          <View
-            style={{
-              width: 72,
-              height: 72,
-              borderRadius: radius.lg,
-              backgroundColor: colors.primary,
-              alignItems: "center",
-              justifyContent: "center",
-              marginBottom: space.md,
-            }}
-          >
-            <Ionicons name="bus-outline" size={40} color={colors.onPrimaryIcon} />
-          </View>
-          <Text
-            style={{
-              color: colors.text,
-              fontSize: font.title,
-              fontWeight: "800",
-              letterSpacing: -0.5,
-              marginBottom: space.xl,
-            }}
-          >
-            Agenda do Motorista
-          </Text>
-          <View style={{ width: "100%", maxWidth: 340, gap: space.md }}>
-            <Button
-              big
-              icon="lock-open-outline"
-              title="Abrir com Face ID"
-              onPress={faceId.unlock}
-            />
-            <Button title="Usar o PIN" variant="ghost" onPress={() => setUsePin(true)} />
-          </View>
-        </View>
-      )}
+      <PinLogin locked onSuccess={lock.unlock} onFaceId={faceIdOn ? askFaceId : undefined} />
     </Modal>
   );
 }

@@ -15,7 +15,7 @@ Substituir a agenda em papel do motorista por uma app no telemóvel que funcione
 Princípios de UX:
 - Letra grande (19 px base), botões principais com pelo menos 56 px de altura, contraste alto.
 - Registar um serviço em poucos toques; nunca obrigar a escrever horas quando o serviço começa agora.
-- Nunca pedir login no dia a dia; nunca perder um registo; sincronização invisível.
+- Nunca pedir login no dia a dia (só o desbloqueio por PIN ou Face ID ao fim de 5 minutos parado); nunca perder um registo; sincronização invisível.
 
 ## Aspeto visual
 
@@ -68,9 +68,9 @@ Tempo dos serviços registados **fora dos blocos do horário fixo** (antes da en
 ## Ecrãs
 
 ### Login (só na primeira vez)
-Teclado numérico grande, PIN de 4 dígitos. Entra sozinho ao 4.º dígito. Depois disso a app abre direto durante meses.
+Teclado numérico grande, PIN de 4 dígitos. Entra sozinho ao 4.º dígito. Depois disso a sessão dura meses.
 
-Depois do primeiro login a app pergunta se queres usar o **Face ID**. Se sim, pede-o ao abrir (e ao voltar depois de 5 minutos fora), com a alternativa «Usar o PIN». É opcional.
+Passados **5 minutos sem usar a app**, pede o PIN ou o Face ID (também ao reabrir). Depois de um PIN certo a app pergunta se queres usar o **Face ID**; se sim, é pedido logo e há uma tecla «Face ID» no teclado do PIN. O Face ID é opcional.
 
 ### Hoje
 - Data e indicador discreto de sincronização ("Guardado", "2 por enviar" ou "Sem rede · 2 por enviar").

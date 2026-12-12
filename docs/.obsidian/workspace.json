@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "arranque-local.md",
+                "file": "deploy.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "arranque-local"
+              "title": "deploy"
             }
           }
         ]
@@ -190,8 +190,8 @@
   },
   "active": "6ba8a38c62591ae4",
   "lastOpenFiles": [
-    "arquitetura.md",
     "arranque-local.md",
+    "arquitetura.md",
     "deploy.md",
     "desenvolvimento.md",
     "decisoes.md",

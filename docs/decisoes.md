@@ -45,6 +45,7 @@ Decisões de 12 de dezembro de 2026 (redesign do frontend).
 | 34 | Cores | Principal #03203D, secundária #639CC5, terciária #EB2F33 | Escolha do Bruno |
 | 35 | Análise de horas | Horas normais = turno cumprido segundo o horário; total = normais + extra | O turno não é registado como serviço |
 | 36 | Tipos de serviço | O motorista cria, edita e remove tipos em Configurações › Serviços (substitui #5) | Os serviços variam e não devem depender de código |
-| 37 | Face ID | Bloqueio **opcional** ao abrir a app, com uma passkey do próprio iPhone (WebAuthn); o PIN continua a ser o login (#9) e a alternativa | Comodidade; numa PWA não há outro acesso ao Face ID |
+| 37 | Face ID | **Opcional**, com uma passkey do próprio iPhone (WebAuthn), para desbloquear; o PIN continua a ser o login (#9) e a alternativa | Comodidade; numa PWA não há outro acesso ao Face ID |
 | 38 | Face ID | Verificado só no telemóvel, sem nada na API | Tem de abrir sem rede (#10); a API não teria o que proteger, a sessão já está no telemóvel |
 | 39 | Ícone | O autocarro vermelho (#EB2F33) sobre azul escuro (#03203D) do ecrã de login | Pedido do Bruno |
+| 40 | Bloqueio | Ao fim de 5 minutos sem usar, pede PIN ou Face ID; o PIN é confirmado no telemóvel | Pedido do Bruno; tem de funcionar sem rede (#10) |

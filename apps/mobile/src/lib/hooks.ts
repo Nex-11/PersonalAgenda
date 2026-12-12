@@ -12,6 +12,7 @@ import { session } from "./auth";
 import { db } from "./db";
 import { devMode } from "./devMode";
 import { faceId } from "./faceid";
+import { lock } from "./lock";
 import { syncStore } from "./sync";
 
 const alive = <T extends { deletedAt: string | null }>(r: T) => !r.deletedAt;
@@ -24,9 +25,9 @@ export function useSession() {
   return useSyncExternalStore(session.subscribe, () => session.refreshToken);
 }
 
-/** A app está tapada à espera do Face ID. */
+/** A app está tapada à espera do PIN ou do Face ID. */
 export function useLocked() {
-  return useSyncExternalStore(faceId.subscribe, faceId.isLocked);
+  return useSyncExternalStore(lock.subscribe, lock.isLocked);
 }
 
 export function useFaceIdEnabled() {
