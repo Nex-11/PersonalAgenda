@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Preparação única da VM Oracle (Ubuntu, Ampere ARM). Correr como utilizador com sudo:
+# Preparação única da VM Oracle (Ubuntu 24.04). Correr como utilizador com sudo:
 #   curl -fsSL https://raw.githubusercontent.com/<owner>/<repo>/main/infra/vm-setup.sh | bash
 # ou copiar o ficheiro para a VM e correr: bash vm-setup.sh
 set -euo pipefail
@@ -10,15 +10,11 @@ if ! command -v docker >/dev/null; then
   sudo usermod -aG docker "$USER"
 fi
 
-echo "==> Firewall da VM (as imagens Ubuntu da Oracle bloqueiam 80/443 no iptables)"
-sudo iptables -I INPUT 6 -m state --state NEW -p tcp --dport 80 -j ACCEPT
-sudo iptables -I INPUT 6 -m state --state NEW -p tcp --dport 443 -j ACCEPT
-sudo iptables -I INPUT 6 -m state --state NEW -p udp --dport 443 -j ACCEPT
-sudo apt-get install -y iptables-persistent netfilter-persistent >/dev/null
-sudo netfilter-persistent save
-
 echo "==> rclone (backups para Object Storage)"
-command -v rclone >/dev/null || curl -fsSL https://rclone.org/install.sh | sudo bash
+command -v rclone >/dev/null || sudo apt-get install -y rclone
+
+# Não é preciso mexer no iptables: as portas publicadas pelo Docker não passam pela cadeia INPUT.
+# Falta só abrir 80 e 443 na Security List da Oracle.
 
 echo "==> Pasta da aplicação"
 sudo mkdir -p /opt/personal-agenda/backups

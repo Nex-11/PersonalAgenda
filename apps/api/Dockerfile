@@ -1,6 +1,6 @@
 # Build a partir da raiz do monorepo: docker build -f apps/api/Dockerfile .
 # O stage de build corre na arquitetura da máquina que compila ($BUILDPLATFORM) e gera só JavaScript,
-# por isso a imagem arm64 para a VM da Oracle compila depressa no GitHub Actions, sem emulação.
+# por isso a imagem para a VM da Oracle compila depressa no GitHub Actions, sem emulação.
 FROM --platform=$BUILDPLATFORM node:24-alpine AS build
 WORKDIR /repo
 RUN corepack enable

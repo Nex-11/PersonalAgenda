@@ -1,14 +1,16 @@
 # Deploy (custo zero)
 
-Produção = uma VM Oracle Always Free (Ampere ARM, Ubuntu) com três contentores:
+Produção = uma VM Oracle Always Free (micro x86, 1 GB, Ubuntu 24.04) com três contentores:
 `db` (Postgres), `api` e `web` (Caddy com a PWA e o back office). Cada push para `main` faz deploy sozinho.
 
 ## 1. VM na Oracle (uma vez)
 
-1. Criar uma instância **Ampere A1** (Always Free) com Ubuntu 24.04 e um IP público.
+1. Usar uma instância **VM.Standard.E2.1.Micro** (Always Free) com Ubuntu 24.04, um IP público e swap de 2 GB.
+   A VM atual é partilhada com a aplicação `stock` (só acessível por Tailscale): por isso `BIND_IP` no `.env`
+   tem o IP privado da VM, e os contentores da agenda têm limite de memória.
    Reservar o IP (Networking › Reserved public IPs) para não mudar.
 2. Na **Security List** (ou NSG) da subnet: Ingress TCP 80 e 443 de `0.0.0.0/0`.
-3. Na VM, correr `infra/vm-setup.sh` (instala Docker, abre 80/443 no iptables, instala rclone, cria `/opt/personal-agenda`).
+3. Na VM, correr `infra/vm-setup.sh` (instala Docker e rclone, cria `/opt/personal-agenda`).
 4. Sair e voltar a entrar por SSH (grupo `docker`).
 
 ## 2. Domínio grátis (DuckDNS)
@@ -42,6 +44,7 @@ EMAIL_FROM=Agenda <onboarding@resend.dev>
 ALERT_EMAIL_TO=<o teu email>
 DIGEST_CRON=0 21 * * *
 DOMAIN=agenda-motorista.duckdns.org
+BIND_IP=10.0.0.48                         # IP privado da VM (vazio = todos os IPs)
 API_IMAGE=ghcr.io/<owner>/personal-agenda-api:latest
 WEB_IMAGE=ghcr.io/<owner>/personal-agenda-web:latest
 ```
@@ -66,8 +69,8 @@ WEB_IMAGE=ghcr.io/<owner>/personal-agenda-web:latest
 - **CI** (`ci.yml`, em PRs): `pnpm install` → `typecheck` → `test` → `build`.
 - **Deploy** (`deploy.yml`, push em `main` ou manual):
   1. Corre o CI.
-  2. Constrói `personal-agenda-api` e `personal-agenda-web` para `linux/arm64` e publica no GHCR (`latest` + SHA do commit).
-     Os passos pesados correm em amd64 e o stage final só copia ficheiros, por isso não há emulação lenta.
+  2. Constrói `personal-agenda-api` e `personal-agenda-web` para `linux/amd64` e publica no GHCR (`latest` + SHA do commit).
+     O runner do GitHub e a VM são ambos x86, por isso não há emulação.
   3. Copia `docker-compose.prod.yml` e `infra/backup/` para a VM, faz `docker compose pull && up -d` com as imagens desse commit e testa `/api/health`.
 
 **Voltar atrás**: re-executar o workflow de um commit anterior (Actions › Deploy › Re-run), ou na VM:
@@ -90,7 +93,7 @@ Num Android: Chrome, menu ⋮ › **Adicionar ao ecrã principal** / **Instalar 
    `https://<namespace>.compat.objectstorage.<região>.oraclecloud.com`, com as chaves do passo anterior.
 3. `crontab -e`:
    ```
-   30 3 * * * bash /opt/personal-agenda/infra/backup/backup.sh >> /var/log/agenda-backup.log 2>&1
+   30 3 * * * bash /opt/personal-agenda/infra/backup/backup.sh >> /opt/personal-agenda/backups/backup.log 2>&1
    ```
 4. Testar já: `bash /opt/personal-agenda/infra/backup/backup.sh`.
 5. Restaurar: `infra/backup/restore.sh <ficheiro.sql.gz>`.

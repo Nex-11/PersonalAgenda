@@ -26,7 +26,7 @@ Decisões tomadas na sessão de design de 6 de dezembro de 2026.
 | 20 | Back office | App web à parte em `/admin`, login de admin próprio | App do motorista leve |
 | 21 | Backend | Node + TypeScript (Fastify), PostgreSQL, Drizzle, Zod partilhado | — |
 | 22 | Backups | `pg_dump` diário → Oracle Object Storage, 30 dias | VM única gratuita |
-| 23 | Repo/CI | Monorepo pnpm; GitHub Actions → imagens arm64 no GHCR → deploy por SSH | Fácil de distribuir |
+| 23 | Repo/CI | Monorepo pnpm; GitHub Actions → imagens amd64 no GHCR → deploy por SSH | Fácil de distribuir |
 | 24 | Idioma | Português de Portugal, fuso Europe/Lisbon, UTC na BD | — |
 | 25 | Horas extra | Fora da v1 (backlog) | — |
 | 26 | Exportação | Fora da v1 | Uso interno |

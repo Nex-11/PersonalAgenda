@@ -3,6 +3,7 @@
 services:
   db:
     image: postgres:18-alpine
+    mem_limit: 256m
     restart: unless-stopped
     environment:
       POSTGRES_USER: ${POSTGRES_USER}
@@ -18,6 +19,7 @@ services:
 
   api:
     image: ${API_IMAGE}
+    mem_limit: 256m
     restart: unless-stopped
     env_file: .env
     environment:
@@ -29,13 +31,14 @@ services:
 
   web:
     image: ${WEB_IMAGE}
+    mem_limit: 96m
     restart: unless-stopped
     environment:
       DOMAIN: ${DOMAIN}
     ports:
-      - "80:80"
-      - "443:443"
-      - "443:443/udp"
+      - "${BIND_IP:-0.0.0.0}:80:80"
+      - "${BIND_IP:-0.0.0.0}:443:443"
+      - "${BIND_IP:-0.0.0.0}:443:443/udp"
     volumes:
       - caddy_data:/data
       - caddy_config:/config
