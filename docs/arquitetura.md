@@ -71,6 +71,14 @@ Cada registo local tem `_dirty` (por enviar) e `_rejected` (motivo, se o servido
 - Mudar o PIN ou desativar o utilizador no back office revoga as sessões.
 - Se outro utilizador entrar no mesmo telemóvel, os dados locais do anterior são apagados.
 
+**Face ID (opcional)** — `apps/mobile/src/lib/faceid.ts`.
+- É um bloqueio do ecrã, não um login: cria-se uma passkey de plataforma (WebAuthn, `userVerification: required`) e o `id` fica em `localStorage`. Nada vai para a API.
+- Pede Face ID ao abrir a app e quando volta depois de 5 minutos em segundo plano. Funciona sem rede.
+- O iOS aceita o código do iPhone quando a cara falha. «Usar o PIN» também desbloqueia, mas precisa de rede (o PIN só é verificado no servidor); um PIN errado ou sem rede não apaga a sessão.
+- Oferecido uma vez depois do login com PIN; liga-se e desliga-se em Configurações › Conta. «Terminar sessão» desliga-o.
+- Não cifra os dados locais: protege de quem pega no telemóvel desbloqueado, não de quem tenha acesso técnico ao browser.
+- A passkey pertence ao domínio: mudar de domínio obriga a ativar de novo.
+
 **Administrador** — utilizador + hash bcrypt no `.env`, JWT de 12 h guardado em `sessionStorage`.
 
 ## Notificações

@@ -1,14 +1,21 @@
+import { useEffect, useState } from "react";
 import { Text, View } from "react-native";
 import { SettingsScreen } from "@/components/settings";
 import { colors, font, space } from "@/components/theme";
-import { Body, Button, Card, confirmAction, Icon } from "@/components/ui";
+import { Body, Button, Card, confirmAction, Icon, notify } from "@/components/ui";
 import { session } from "@/lib/auth";
-import { useSyncState } from "@/lib/hooks";
+import { faceId } from "@/lib/faceid";
+import { useFaceIdEnabled, useSyncState } from "@/lib/hooks";
 import { syncNow } from "@/lib/sync";
 
 export default function Account() {
   const sync = useSyncState();
   const user = session.user;
+  const faceIdOn = useFaceIdEnabled();
+  const [faceIdSupported, setFaceIdSupported] = useState(false);
+  useEffect(() => {
+    void faceId.isSupported().then(setFaceIdSupported);
+  }, []);
 
   return (
     <SettingsScreen>
@@ -48,6 +55,18 @@ export default function Account() {
           style={{ marginTop: space.md }}
           onPress={() => syncNow()}
         />
+        {faceIdSupported && (
+          <Button
+            title={faceIdOn ? "Desativar Face ID" : "Ativar Face ID"}
+            variant="secondary"
+            icon={faceIdOn ? "lock-open-outline" : "lock-closed-outline"}
+            style={{ marginTop: space.sm }}
+            onPress={async () => {
+              if (faceIdOn) faceId.disable();
+              else if (!(await faceId.enable())) notify("Não foi possível ativar o Face ID.");
+            }}
+          />
+        )}
         <Button
           title="Terminar sessão"
           variant="dangerGhost"
@@ -62,7 +81,9 @@ export default function Account() {
               `Terminar sessão? Vais precisar do PIN para voltar a entrar.${warn}`,
               { confirmLabel: "Terminar sessão", danger: true },
             );
-            if (ok) session.clear();
+            if (!ok) return;
+            faceId.disable();
+            session.clear();
           }}
         />
       </Card>

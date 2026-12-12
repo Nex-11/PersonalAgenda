@@ -24,6 +24,7 @@ Moderno e minimalista, a seguir os padrões do iOS:
 - Cores da app: azul escuro `#03203D` (principal), azul claro `#639CC5` (secundária, com texto escuro por cima) e vermelho `#EB2F33` (terciária, realces).
 - Títulos grandes nas três tabs (Hoje, Agenda, Configurações); no formulário, título centrado e "‹ Voltar".
 - Barra de tabs flutuante (em cápsula, com sombra), com ícone e nome; o ativo fica preenchido, sobre um destaque vermelho da altura da barra que desliza de uma tab para a outra.
+- Deslizar o dedo para os lados também muda de tab (Hoje ↔ Agenda ↔ Configurações); nas pontas não faz nada.
 - Os ecrãs deslizam ao mudar de tab (para o lado do destaque); os ecrãs interiores entram pela direita e saem por onde entraram. O conteúdo passa por baixo.
 - Respeita a área segura do iPhone (indicador em baixo).
 - Cada tipo de serviço tem a sua cor, no formulário e na lista do dia.
@@ -69,6 +70,8 @@ Tempo dos serviços registados **fora dos blocos do horário fixo** (antes da en
 ### Login (só na primeira vez)
 Teclado numérico grande, PIN de 4 dígitos. Entra sozinho ao 4.º dígito. Depois disso a app abre direto durante meses.
 
+Depois do primeiro login a app pergunta se queres usar o **Face ID**. Se sim, pede-o ao abrir (e ao voltar depois de 5 minutos fora), com a alternativa «Usar o PIN». É opcional.
+
 ### Hoje
 - Data e indicador discreto de sincronização ("Guardado", "2 por enviar" ou "Sem rede · 2 por enviar").
 - Cartão do turno do dia (ou folga).
@@ -100,7 +103,7 @@ Grelha de cartões quadrados com contorno, cada um a abrir um ecrã próprio com
 - **Horários**: horário semanal (blocos por dia).
 - **Autocarros**: lista (ordenada por nº de frota), adicionar, editar e apagar, com pesquisa quando há mais de 5.
 - **Colegas** e **Carreiras**: adicionar e apagar (nomes repetidos não são aceites).
-- **Conta**: estado da sincronização, "Sincronizar agora", terminar sessão.
+- **Conta**: estado da sincronização, "Sincronizar agora", ativar/desativar o Face ID, terminar sessão.
 
 ## Back office (/admin)
 

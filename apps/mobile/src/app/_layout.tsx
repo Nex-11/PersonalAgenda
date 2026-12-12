@@ -7,14 +7,16 @@ import { useEffect } from "react";
 import { Pressable, Text } from "react-native";
 import { DevButton } from "@/components/DevButton";
 import { DialogHost } from "@/components/DialogHost";
+import { LockScreen } from "@/components/LockScreen";
 import { colors, font } from "@/components/theme";
-import { useDevTools, useSession } from "@/lib/hooks";
+import { useDevTools, useLocked, useSession } from "@/lib/hooks";
 import { startSyncLoop } from "@/lib/sync";
 
 export default function RootLayout() {
   const refreshToken = useSession();
   const pathname = usePathname();
   const devTools = useDevTools();
+  const locked = useLocked();
 
   useEffect(() => {
     if (refreshToken) startSyncLoop();
@@ -67,6 +69,7 @@ export default function RootLayout() {
           options={{ title: "Desenvolvimento", headerLeft: () => <BackButton /> }}
         />
       </Stack>
+      {locked && <LockScreen />}
       <DialogHost />
       {devTools && refreshToken && pathname !== "/dev" && <DevButton />}
     </>

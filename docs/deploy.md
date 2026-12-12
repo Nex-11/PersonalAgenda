@@ -82,7 +82,10 @@ O motorista usa um iPhone:
 
 1. Abrir `https://agenda-motorista.duckdns.org` no **Safari**.
 2. Partilhar › **Adicionar ao ecrã principal**.
-3. Abrir pelo ícone e escrever o PIN uma vez.
+3. Abrir pelo ícone e escrever o PIN uma vez. Aceitar o Face ID é opcional.
+
+O iOS não atualiza o ícone de uma app já instalada. Para mudar o ícone: primeiro **Sincronizar agora** (em Conta;
+apagar a app pode apagar o que ainda não foi enviado), remover o ícone e voltar aos passos 1 a 3.
 
 Num Android: Chrome, menu ⋮ › **Adicionar ao ecrã principal** / **Instalar app**.
 

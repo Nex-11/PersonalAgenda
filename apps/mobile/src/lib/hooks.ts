@@ -11,6 +11,7 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import { session } from "./auth";
 import { db } from "./db";
 import { devMode } from "./devMode";
+import { faceId } from "./faceid";
 import { syncStore } from "./sync";
 
 const alive = <T extends { deletedAt: string | null }>(r: T) => !r.deletedAt;
@@ -21,6 +22,15 @@ export function useDevTools() {
 
 export function useSession() {
   return useSyncExternalStore(session.subscribe, () => session.refreshToken);
+}
+
+/** A app está tapada à espera do Face ID. */
+export function useLocked() {
+  return useSyncExternalStore(faceId.subscribe, faceId.isLocked);
+}
+
+export function useFaceIdEnabled() {
+  return useSyncExternalStore(faceId.subscribe, faceId.isEnabled);
 }
 
 export function useSyncState() {

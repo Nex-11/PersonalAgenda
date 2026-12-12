@@ -11,7 +11,7 @@
     <meta name="apple-mobile-web-app-title" content="Agenda" />
     <meta name="mobile-web-app-capable" content="yes" />
     <link rel="manifest" href="/manifest.json" />
-    <link rel="apple-touch-icon" href="/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <script>
       // Service worker (gerado pelo Workbox no build) — dá o modo offline à PWA
       if ("serviceWorker" in navigator && location.hostname !== "localhost") {
@@ -31,6 +31,11 @@
          quando a janela muda de tamanho e empurra a barra de tabs para fora do ecrã */
       html body {
         height: 100%;
+      }
+      /* Deslizar para os lados muda de tab; não pode ser lido pelo browser como "voltar atrás" */
+      html,
+      body {
+        overscroll-behavior-x: none;
       }
       /* These styles disable body scrolling if you are using <ScrollView> */
       body {
